@@ -32,6 +32,10 @@
       <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
             rel="stylesheet" />
       <link href="{% static 'css/project.css' %}" rel="stylesheet" />
+      <link href="https://cdn.datatables.net/v/bs5/jq-3.7.0/dt-2.3.2/b-3.2.3/date-1.5.5/fh-4.0.3/r-3.0.4/sc-2.4.3/sb-1.8.2/datatables.min.css"
+            rel="stylesheet"
+            integrity="sha384-KMoQCeiV+3SxpbpUGwziGzjrTVNt978NERKfvI6GtjR4SyJqIeodiIlSzOoBvO/b"
+            crossorigin="anonymous" />
     {% endblock css %}
     <!-- Le javascript
     ================================================== -->
@@ -46,7 +50,12 @@
       <!-- Your stuff: Third-party javascript libraries go here -->
       <!-- place project specific Javascript in this file -->
       <script defer src="{% static 'js/project.js' %}"></script>
+      <script src="https://cdn.datatables.net/v/bs5/jq-3.7.0/dt-2.3.2/b-3.2.3/date-1.5.5/fh-4.0.3/r-3.0.4/sc-2.4.3/sb-1.8.2/datatables.min.js"
+              integrity="sha384-h2jer2cEEo0scCTn+TNBuQb6iuXMyD3Lyn4ZIl6DjB1HV/XOV6p9Mxpc5t2konRn"
+              crossorigin="anonymous"></script>
     {% endblock javascript %}
+    {% block extra_javascript %}
+    {% endblock extra_javascript %}
   </head>
   <body class="{% block bodyclass %}{% endblock bodyclass %}">
     {% block body %}
@@ -112,6 +121,10 @@
                   <li class="nav-item">
                     <a class="nav-link link-light" href="{% url 'admin:index' %}">{% translate "Admin" %}</a>
                   </li>
+                  <li class="nav-item">
+                    <a class="nav-link link-light"
+                       href="{% url 'asset_mgmt:asset_transfer_history' %}">{% translate "Search" %}</a>
+                  </li>
                 {% endif %}
               </ul>
             </div>
@@ -139,16 +152,5 @@
     <!-- /container -->
     {% block modal %}
     {% endblock modal %}
-    {% block inline_javascript %}
-      {% comment %}
-    Script tags with only code, no src (defer by default). To run
-    with a "defer" so that you run inline code:
-    <script>
-      window.addEventListener('DOMContentLoaded', () => {
-        /* Run whatever you want */
-      });
-    </script>
-      {% endcomment %}
-    {% endblock inline_javascript %}
   </body>
 </html>

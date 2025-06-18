@@ -1,5 +1,7 @@
 from django.contrib import messages
+from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth.decorators import login_required
+from django.contrib.postgres.search import TrigramSimilarity
 from django.shortcuts import redirect
 from django.shortcuts import render
 from django.utils.decorators import method_decorator
@@ -76,3 +78,40 @@ class AssetTransferCancelView(View):
         }
         asset_transfer.delete()
         return render(request, "asset_transfer_cancel_success.html", context)
+
+
+# a view to choose an asset and view its asset_transfer history
+@method_decorator(login_required, name="dispatch")
+@method_decorator(staff_member_required, name="dispatch")
+class AssetTransferHistoryView(View):
+    template_name = "asset_transfer_history.html"
+
+    def get(self, request, *args, **kwargs):
+        context = {}
+        search = request.GET.get("search", "")
+        if not search:
+            messages.info(request, "Please enter an asset name to search.")
+            return render(request, self.template_name, context)
+        assets = (
+            Asset.objects.annotate(similarity=TrigramSimilarity("name", search))
+            .filter(
+                similarity__gt=0.2,
+            )
+            .order_by("-similarity")
+        )
+        if not assets:
+            messages.info(request, "No assets found.")
+        else:
+            context = {"assets": assets}
+            transfers = AssetTransfer.objects.filter(
+                asset=assets.first(),
+            ).order_by("-created")
+            if not transfers:
+                messages.info(request, "Asset has no asset transfer history.")
+            else:
+                context.update(
+                    {
+                        "transfers": transfers,
+                    },
+                )
+        return render(request, self.template_name, context)

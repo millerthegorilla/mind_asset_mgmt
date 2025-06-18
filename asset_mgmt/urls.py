@@ -2,6 +2,7 @@ from django.urls import path
 from django.views.generic import TemplateView
 
 from .views import AssetTransferCancelView
+from .views import AssetTransferHistoryView
 from .views import AssetTransferView
 
 app_name = "asset_mgmt"
@@ -26,5 +27,10 @@ urlpatterns = [
         "asset_transfer/cancel_success/",
         TemplateView.as_view(template_name="asset_transfer_cancel_success.html"),
         name="asset_transfer_cancel_success",
+    ),
+    path(
+        "asset_transfer/history/",
+        AssetTransferHistoryView.as_view(template_name="asset_transfer_history.html"),
+        name="asset_transfer_history",
     ),
 ]

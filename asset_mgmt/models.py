@@ -18,7 +18,7 @@ class Location(models.Model):
     created = models.DateTimeField(auto_now_add=True, editable=False)
     last_updated = models.DateTimeField(auto_now=True, editable=False)
     name = models.CharField(max_length=255, blank=False, null=False)
-    description = models.TextField(blank=True)
+    description = models.TextField(blank=True, default="")
 
     class Meta:
         pass
@@ -39,7 +39,7 @@ class AssetType(models.Model):
     created = models.DateTimeField(auto_now_add=True, editable=False)
     last_updated = models.DateTimeField(auto_now=True, editable=False)
     name = models.CharField(max_length=255, blank=False, null=False)
-    description = models.TextField(blank=True)
+    description = models.TextField(blank=True, default="")
 
     class Meta:
         pass
@@ -62,7 +62,7 @@ class Asset(models.Model):
     last_updated = models.DateTimeField(auto_now=True, editable=False)
     current_holder = models.ForeignKey(User, null=True, on_delete=models.CASCADE)
     name = models.CharField(max_length=255, blank=False, null=False)
-    description = models.TextField(blank=True)
+    description = models.TextField(blank=True, default="")
     type = models.ForeignKey(
         AssetType,
         null=False,
@@ -81,7 +81,7 @@ class Asset(models.Model):
         on_delete=models.CASCADE,
         related_name="assets",
     )
-    serial_number = models.CharField(max_length=100, blank=True)
+    serial_number = models.CharField(max_length=100, blank=True, default="")
 
     class Meta:
         pass
@@ -119,7 +119,7 @@ class AssetTransfer(models.Model):
         on_delete=models.CASCADE,
         related_name="transfers_to",
     )
-    notes = models.TextField(blank=True)
+    notes = models.TextField(blank=True, default="")
 
     def __str__(self):
         return (

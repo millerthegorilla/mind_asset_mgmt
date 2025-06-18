@@ -13,6 +13,6 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='asset_transfer',
             name='notes',
-            field=models.TextField(blank=True, null=True),
+            field=models.TextField(blank=True, null=True, default=""),
         ),
     ]
